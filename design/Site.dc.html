@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kirtimd — minimal, name as path</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono:ital@0;1&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:left}
+.site a:hover,.site button:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.site .row:hover{text-decoration:none}
+.site .row:hover .rt{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.post li::marker{color:#8E8D86}
+.flow > *{transition:opacity 280ms ease,transform 380ms cubic-bezier(.2,.7,.2,1)}
+.flow[data-in="0"] > *{opacity:0;transform:translateY(6px);transition:none}
+.flow[data-in="out"] > *{opacity:0;transition:opacity 160ms ease}
+.flow[data-in="1"] > :nth-child(2){transition-delay:70ms}
+.flow[data-in="1"] > :nth-child(3){transition-delay:140ms}
+.flow[data-in="1"] > :nth-child(4){transition-delay:210ms}
+.flow[data-in="1"] > :nth-child(5){transition-delay:280ms}
+.flow[data-in="1"] > :nth-child(6){transition-delay:350ms}
+.flow[data-in="1"] > :nth-child(7){transition-delay:420ms}
+.flow[data-in="1"] > :nth-child(n+8){transition-delay:490ms}
+@media (prefers-reduced-motion: reduce){.site *{transition:none !important}}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+[data-theme="light"] ::selection{background:#1B1B19;color:#F8F7F4}
+[data-theme="dark"] ::selection{background:#E9E8E3;color:#121311}
+</style>
+</helmet>
+<div data-theme="{{themeName}}" style="width: 1280px; min-height: 3000px; box-sizing: border-box; background-color: {{t.bg}}; color: {{t.ink}}; font-synthesis: none; -webkit-font-smoothing: antialiased;">
+
+<div style="padding: 18px 64px 14px; background-color: {{t.soft}}; border-bottom: 1px solid {{t.rule}}; font-family: 'Fragment Mono', ui-monospace, Menlo, monospace; font-size: 13px; line-height: 1.6;">
+<nav aria-label="Font presets" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 26px;">
+<span style="flex: 0 0 112px; color: {{t.ink3}};">preset</span>
+<sc-for list="{{presets}}" as="f" hint-placeholder-count="5">
+<button type="button" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; color: {{f.color}}; text-decoration: {{f.deco}}; text-decoration-color: {{t.accent}}; text-decoration-thickness: 2px; text-underline-offset: 8px;">{{f.name}}</button>
+</sc-for>
+</nav>
+<nav aria-label="Font for titles and name" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 26px;">
+<span style="flex: 0 0 112px; color: {{t.ink3}};">titles &amp; name</span>
+<sc-for list="{{dFonts}}" as="f" hint-placeholder-count="3">
+<button type="button" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="display: inline-flex; align-items: center; min-height: 44px; font-family: {{f.css}}; font-size: 15px; color: {{f.color}}; text-decoration: {{f.deco}}; text-decoration-color: {{t.accent}}; text-decoration-thickness: 2px; text-underline-offset: 8px;">{{f.name}}</button>
+</sc-for>
+</nav>
+<nav aria-label="Font for text" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 26px;">
+<span style="flex: 0 0 112px; color: {{t.ink3}};">text</span>
+<sc-for list="{{xFonts}}" as="f" hint-placeholder-count="3">
+<button type="button" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="display: inline-flex; align-items: center; min-height: 44px; font-family: {{f.css}}; font-size: 15px; color: {{f.color}}; text-decoration: {{f.deco}}; text-decoration-color: {{t.accent}}; text-decoration-thickness: 2px; text-underline-offset: 8px;">{{f.name}}</button>
+</sc-for>
+</nav>
+<nav aria-label="Weights" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 26px;">
+<span style="flex: 0 0 112px; color: {{t.ink3}};">title weight</span>
+<sc-for list="{{tWeights}}" as="f" hint-placeholder-count="3">
+<button type="button" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; color: {{f.color}}; text-decoration: {{f.deco}}; text-decoration-color: {{t.accent}}; text-decoration-thickness: 2px; text-underline-offset: 8px;">{{f.name}}</button>
+</sc-for>
+<span style="margin-left: 26px; color: {{t.ink3}};">text weight</span>
+<sc-for list="{{xWeights}}" as="f" hint-placeholder-count="2">
+<button type="button" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; color: {{f.color}}; text-decoration: {{f.deco}}; text-decoration-color: {{t.accent}}; text-decoration-thickness: 2px; text-underline-offset: 8px;">{{f.name}}</button>
+</sc-for>
+</nav>
+<nav aria-label="Colour palette" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 22px;">
+<span style="flex: 0 0 112px; color: {{t.ink3}};">colours</span>
+<sc-for list="{{pals}}" as="f" hint-placeholder-count="7">
+<button type="button" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; color: {{f.color}}; text-decoration: {{f.deco}}; text-decoration-color: {{t.accent}}; text-decoration-thickness: 2px; text-underline-offset: 8px;"><span aria-hidden="true" style="display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: {{f.bg}}; box-shadow: inset 0 0 0 4px {{f.ink}}, 0 0 0 1px {{t.rule}};"></span>{{f.name}}</button>
+</sc-for>
+</nav>
+<nav aria-label="Colour scope" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 26px;">
+<span style="flex: 0 0 112px; color: {{t.ink3}};">apply to</span>
+<sc-for list="{{scopes}}" as="f" hint-placeholder-count="2">
+<button type="button" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; color: {{f.color}}; text-decoration: {{f.deco}}; text-decoration-color: {{t.accent}}; text-decoration-thickness: 2px; text-underline-offset: 8px;">{{f.name}}</button>
+</sc-for>
+<span style="margin-left: 26px; color: {{t.ink3}};">theme</span>
+<sc-for list="{{themes}}" as="f" hint-placeholder-count="2">
+<button type="button" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; color: {{f.color}}; text-decoration: {{f.deco}}; text-decoration-color: {{t.accent}}; text-decoration-thickness: 2px; text-underline-offset: 8px;">{{f.name}}</button>
+</sc-for>
+</nav>
+<p style="margin: 2px 0 0; color: {{t.ink3}};">in use: {{o.inUse}}</p>
+</div>
+
+<div class="site" style="padding: 112px 24px 160px; font-family: {{o.body}}; font-size: {{o.bodySize}}; font-weight: {{o.bodyWeight}}; line-height: {{o.lh}};">
+<main style="max-width: 640px; margin: 0 auto;">
+
+<sc-if value="{{showCrumb}}" hint-placeholder-val="{{false}}">
+<nav aria-label="Breadcrumb" style="display: flex; flex-wrap: wrap; align-items: center; font-family: {{o.brandFont}}; font-size: 27px; font-weight: {{o.brandWeight}}; letter-spacing: -0.015em; line-height: 1.2; transform: {{crumbTf}}; transform-origin: left center; transition: transform 420ms cubic-bezier(.2,.7,.2,1) {{crumbDelay}};">
+<button type="button" onClick="{{goHome}}" style="display: inline-flex; align-items: center; min-height: 44px; color: {{t.ink2}};">kirtimd</button><span aria-hidden="true" style="margin: 0 2px; color: {{t.ink3}};">/</span><span aria-current="page" style="display: inline-flex; align-items: center; min-height: 44px; color: {{crumbHere}}; transition: color 300ms ease;">{{crumbLabel}}</span>
+</nav>
+</sc-if>
+
+<sc-if value="{{showSmall}}" hint-placeholder-val="{{false}}">
+<nav aria-label="Breadcrumb" style="display: flex; flex-wrap: wrap; align-items: center; font-family: {{o.brandFont}}; font-size: {{o.bodySize}}; font-weight: {{o.brandWeight}}; line-height: 1.2; opacity: {{smallOp}}; transition: opacity 160ms ease;">
+<button type="button" onClick="{{goHome}}" style="display: inline-flex; align-items: center; min-height: 44px; color: {{t.ink2}};">kirtimd</button><span aria-hidden="true" style="margin: 0 2px; color: {{t.ink3}};">/</span><button type="button" onClick="{{goParent}}" style="display: inline-flex; align-items: center; min-height: 44px; color: {{t.ink2}}; opacity: {{parentOp}}; transition: opacity 200ms ease;">{{parentLabel}}</button>
+</nav>
+</sc-if>
+
+<sc-if value="{{v.home}}" hint-placeholder-val="{{true}}">
+<h1 class="sr">kirtimd, a digital garden</h1>
+<nav aria-label="Sections" style="display: grid; grid-template-columns: auto auto; justify-content: start; align-items: center; font-family: {{o.brandFont}}; font-size: 27px; font-weight: {{o.brandWeight}}; letter-spacing: -0.015em; line-height: 1.2;">
+<span style="grid-column: 1; grid-row: 1; display: inline-flex; align-items: center; min-height: 44px; color: {{nameColor}}; transition: color 240ms ease;">kirtimd</span>
+<sc-for list="{{paths}}" as="r" hint-placeholder-count="3">
+<button type="button" onClick="{{r.go}}" style="grid-column: 2; grid-row: {{r.row}}; display: inline-flex; align-items: center; min-height: 44px; color: {{r.color}}; opacity: {{r.op}}; transform: translateY({{r.dy}}); transition: opacity 220ms ease {{r.delay}}, transform 320ms cubic-bezier(.2,.7,.2,1), color 240ms ease;"><span aria-hidden="true" style="margin: 0 2px; color: {{t.ink3}};">/</span>{{r.label}}</button>
+</sc-for>
+</nav>
+</sc-if>
+
+<sc-if value="{{v.garden}}" hint-placeholder-val="{{false}}">
+<h1 class="sr">garden</h1>
+<div style="margin-top: 32px;">
+<sc-for list="{{entries}}" as="e" hint-placeholder-count="12">
+<button type="button" class="row" onClick="{{e.open}}" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 24px; width: 100%; padding: 10px 0; opacity: {{e.op}}; transform: translateY({{e.rise}}); transition: opacity {{e.dur}} ease {{e.delay}}, transform {{e.tdur}} cubic-bezier(.2,.7,.2,1) {{e.delay}};">
+<span style="flex: 0 0 100px; font-family: {{o.meta}}; font-size: {{o.rowMetaSize}}; font-weight: {{o.metaWeight}}; color: {{t.ink3}}; font-variant-numeric: tabular-nums; opacity: {{e.metaOp}}; transition: opacity 150ms ease;">{{e.iso}}</span>
+<span class="rt" style="flex: {{e.flex}}; width: {{e.tw}}; min-width: 0; font-family: {{o.listFont}}; font-size: {{o.listSize}}; font-weight: {{e.fw}}; letter-spacing: {{e.ls}}; line-height: {{e.lh}}; text-decoration-color: {{e.ul}}; transform: {{e.tf}}; transform-origin: left top; transition: transform 420ms cubic-bezier(.2,.7,.2,1) 60ms, font-weight {{e.fwT}}, letter-spacing 420ms cubic-bezier(.2,.7,.2,1) 60ms, line-height 420ms cubic-bezier(.2,.7,.2,1) 60ms, text-decoration-color 120ms ease;">{{e.title}}</span>
+<span style="flex: 0 0 60px; font-family: {{o.meta}}; font-size: {{o.rowMetaSize}}; font-weight: {{o.metaWeight}}; color: {{e.tagColor}}; opacity: {{e.metaOp}}; transition: opacity 150ms ease;">{{e.tag}}</span>
+</button>
+</sc-for>
+<p style="margin: 22px 0 0; font-family: {{o.meta}}; font-size: {{o.metaSize}}; font-weight: {{o.metaWeight}}; line-height: 1.6; color: {{t.ink3}}; opacity: {{key.op}}; transition: opacity {{key.dur}} ease {{key.delay}};"><span style="color: {{t.accent}};">[exp]</span> experiment · [note] note · [log] running log · <span style="color: {{t.dead}};">[dead]</span> didn’t work, kept anyway</p>
+</div>
+</sc-if>
+
+<sc-if value="{{v.projects}}" hint-placeholder-val="{{false}}">
+<h1 class="sr">projects</h1>
+<div style="margin-top: 32px;">
+<sc-for list="{{projects}}" as="p" hint-placeholder-count="3">
+<button type="button" class="row" onClick="{{p.open}}" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 24px; width: 100%; padding: 10px 0; opacity: {{p.op}}; transform: translateY({{p.rise}}); transition: opacity {{p.dur}} ease {{p.delay}}, transform {{p.tdur}} cubic-bezier(.2,.7,.2,1) {{p.delay}};">
+<span class="rt" style="flex: {{p.flex}}; width: {{p.tw}}; min-width: 0; font-family: {{o.listFont}}; font-size: {{o.listSize}}; font-weight: {{p.fw}}; letter-spacing: {{p.ls}}; line-height: {{p.lh}}; text-decoration-color: {{p.ul}}; transform: {{p.tf}}; transform-origin: left top; transition: transform 420ms cubic-bezier(.2,.7,.2,1) 60ms, font-weight {{p.fwT}}, letter-spacing 420ms cubic-bezier(.2,.7,.2,1) 60ms, line-height 420ms cubic-bezier(.2,.7,.2,1) 60ms, text-decoration-color 120ms ease;">{{p.name}}</span>
+<span style="flex: 1 1 240px; min-width: 0; font-size: {{o.listSize}}; font-weight: {{o.ledeWeight}}; line-height: 1.5; color: {{t.ink2}}; opacity: {{p.metaOp}}; transition: opacity 150ms ease;">{{p.short}}</span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{v.readme}}" hint-placeholder-val="{{false}}">
+<h1 class="sr">readme</h1>
+<div class="flow" data-in="{{flowIn}}" style="margin-top: 40px;">
+<p style="margin: 0 0 24px; font-size: {{o.ledeSize}}; font-weight: {{o.ledeWeight}}; line-height: 1.6;">hi, i’m kirti. i build iot edge systems and data pipelines during the day, and follow a few curiosities around after hours.</p>
+<p style="margin: 0 0 22px;">lately that’s been the overlap of neuroscience, edge-to-cloud data pipelines, and machine learning systems: how brains remember, and how machines moving through the world can learn from what they sense.</p>
+<p style="margin: 0 0 22px;">this garden is where those experiments and notes live while they’re still growing. some will turn evergreen. some will die. some will run wild and need pruning/training. all of them will stay in view.</p>
+<p style="margin: 0;">as i clear a path somewhere between hardware and data, expect a few detours into science and books along the way.</p>
+<div style="margin-top: 44px; padding-top: 6px; border-top: 1px solid {{t.rule}}; font-family: {{o.meta}}; font-size: {{o.metaSize}}; font-weight: {{o.metaWeight}};">
+<a href="https://github.com/kirtimd" style="display: flex; align-items: center; gap: 0 24px; min-height: 44px;"><span style="flex: 0 0 96px; color: {{t.ink}};">github</span><span style="color: {{t.ink3}};">github.com/kirtimd ↗</span></a>
+<a href="https://www.linkedin.com/in/kirtimd/" style="display: flex; align-items: center; gap: 0 24px; min-height: 44px;"><span style="flex: 0 0 96px; color: {{t.ink}};">linkedin</span><span style="color: {{t.ink3}};">linkedin.com/in/kirtimd ↗</span></a>
+<a href="#" style="display: flex; align-items: center; gap: 0 24px; min-height: 44px;"><span style="flex: 0 0 96px; color: {{t.ink}};">rss</span><span style="color: {{t.ink3}};">kirtimd.com/rss</span></a>
+</div>
+
+</div>
+</sc-if>
+
+<sc-if value="{{v.project}}" hint-placeholder-val="{{false}}">
+<h1 style="margin: 14px 0 0; font-family: {{o.title}}; font-size: {{o.titleSize}}; font-weight: {{o.titleWeight}}; letter-spacing: {{o.titleTrack}}; line-height: 1.15; opacity: {{titleOp}}; transition: opacity {{titleDur}} ease;">{{pr.name}}</h1>
+<div class="flow" data-in="{{flowIn}}">
+<p style="margin: 22px 0 0; font-size: {{o.ledeSize}}; font-weight: {{o.ledeWeight}}; line-height: 1.6;">{{pr.desc}}</p>
+<p style="margin: 14px 0 0; font-family: {{o.meta}}; font-size: {{o.metaSize}}; font-weight: {{o.metaWeight}}; color: {{t.ink3}};">{{pr.meta}}</p>
+</div>
+<div style="margin-top: 40px;">
+<sc-for list="{{pr.notes}}" as="e" hint-placeholder-count="3">
+<button type="button" class="row" onClick="{{e.open}}" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 24px; width: 100%; padding: 10px 0; opacity: {{e.op}}; transform: translateY({{e.rise}}); transition: opacity {{e.dur}} ease {{e.delay}}, transform {{e.tdur}} cubic-bezier(.2,.7,.2,1) {{e.delay}};">
+<span style="flex: 0 0 100px; font-family: {{o.meta}}; font-size: {{o.rowMetaSize}}; font-weight: {{o.metaWeight}}; color: {{t.ink3}}; font-variant-numeric: tabular-nums; opacity: {{e.metaOp}}; transition: opacity 150ms ease;">{{e.iso}}</span>
+<span class="rt" style="flex: {{e.flex}}; width: {{e.tw}}; min-width: 0; font-family: {{o.listFont}}; font-size: {{o.listSize}}; font-weight: {{e.fw}}; letter-spacing: {{e.ls}}; line-height: {{e.lh}}; text-decoration-color: {{e.ul}}; transform: {{e.tf}}; transform-origin: left top; transition: transform 420ms cubic-bezier(.2,.7,.2,1) 60ms, font-weight {{e.fwT}}, letter-spacing 420ms cubic-bezier(.2,.7,.2,1) 60ms, line-height 420ms cubic-bezier(.2,.7,.2,1) 60ms, text-decoration-color 120ms ease;">{{e.title}}</span>
+<span style="flex: 0 0 60px; font-family: {{o.meta}}; font-size: {{o.rowMetaSize}}; font-weight: {{o.metaWeight}}; color: {{e.tagColor}}; opacity: {{e.metaOp}}; transition: opacity 150ms ease;">{{e.tag}}</span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{v.note}}" hint-placeholder-val="{{false}}">
+<h1 id="post-h" style="margin: 14px 0 0; font-family: {{o.title}}; font-size: {{o.titleSize}}; font-weight: {{o.titleWeight}}; letter-spacing: {{o.titleTrack}}; line-height: 1.15; opacity: {{titleOp}}; transition: opacity {{titleDur}} ease;">{{note.title}}</h1>
+<article class="post flow" data-in="{{flowIn}}" aria-labelledby="post-h">
+<p style="margin: 16px 0 36px; display: flex; flex-wrap: wrap; gap: 0 14px; font-family: {{o.meta}}; font-size: {{o.metaSize}}; font-weight: {{o.metaWeight}}; color: {{t.ink3}};"><span>planted {{note.iso}}</span><span>tended 2026-12-02</span><span style="color: {{note.tagColor}};">{{note.tag}}</span><span>{{note.proj}}</span></p>
+
+<p style="margin: 0 0 24px; font-size: {{o.ledeSize}}; font-weight: {{o.ledeWeight}}; line-height: 1.6;">placeholder text. the first paragraph of a note is a little larger than the rest, and works as its lede.</p>
+<p style="margin: 0 0 22px;">a second paragraph at text size, long enough to wrap across a few lines of the column, with a phrase in <em style="font-family: {{o.emFont}}; font-size: {{o.emSize}}; font-style: {{o.emStyle}}; font-weight: {{o.emWeight}}; color: {{o.emColor}};">italics</em> for emphasis.</p>
+<p style="margin: 0 0 22px;">a short paragraph that ends in <strong style="font-weight: {{o.strongWeight}}; color: {{o.strongColor}};">bold.</strong></p>
+
+<h2 style="margin: 48px 0 14px; font-family: {{o.head}}; font-size: {{o.headSize}}; font-weight: {{o.headWeight}}; line-height: 1.35;">a heading</h2>
+<p style="margin: 0 0 22px;">a paragraph under a heading, with more <em style="font-family: {{o.emFont}}; font-size: {{o.emSize}}; font-style: {{o.emStyle}}; font-weight: {{o.emWeight}}; color: {{o.emColor}};">italics</em> and <a href="#" style="color: {{t.accent}}; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;">a link inside the writing</a>.</p>
+<ul style="margin: 0 0 22px; padding-left: 22px;">
+<li style="margin: 0 0 12px; padding-left: 4px;"><strong style="font-weight: {{o.strongWeight}}; color: {{o.strongColor}};">a list item.</strong> it starts in bold and runs on long enough to wrap onto a second line.</li>
+<li style="margin: 0 0 12px; padding-left: 4px;"><strong style="font-weight: {{o.strongWeight}}; color: {{o.strongColor}};">a second item.</strong> shorter.</li>
+<li style="margin: 0; padding-left: 4px;"><strong style="font-weight: {{o.strongWeight}}; color: {{o.strongColor}};">a third item.</strong> the last one.</li>
+</ul>
+
+<blockquote style="margin: 36px 0; padding: 2px 0 2px 24px; border-left: 2px solid {{t.accent}}; font-family: {{o.quoteFont}}; font-size: {{o.quoteSize}}; font-style: {{o.quoteStyle}}; font-weight: {{o.quoteWeight}}; line-height: 1.5;">
+<p style="margin: 0;">a block quote, set a little larger.</p>
+</blockquote>
+
+<h2 style="margin: 48px 0 14px; font-family: {{o.head}}; font-size: {{o.headSize}}; font-weight: {{o.headWeight}}; line-height: 1.35;">another heading</h2>
+<p style="margin: 0 0 22px;"><strong style="font-weight: {{o.strongWeight}}; color: {{o.strongColor}};">bold</strong> at the start of a paragraph, followed by ordinary text.</p>
+<p style="margin: 0 0 22px;"><strong style="font-weight: {{o.strongWeight}}; color: {{o.strongColor}};">bold</strong> again, on a paragraph long enough to wrap across two or three lines of the column.</p>
+<p style="margin: 0 0 22px;"><strong style="font-weight: {{o.strongWeight}}; color: {{o.strongColor}};">bold</strong> once more, and a footnote marker at the end.<sup style="font-family: {{o.meta}}; font-size: 0.7em; color: {{t.accent}};">1</sup></p>
+
+<h2 style="margin: 48px 0 14px; font-family: {{o.head}}; font-size: {{o.headSize}}; font-weight: {{o.headWeight}}; line-height: 1.35;">a last heading</h2>
+<p style="margin: 0 0 22px;">a closing paragraph with <em style="font-family: {{o.emFont}}; font-size: {{o.emSize}}; font-style: {{o.emStyle}}; font-weight: {{o.emWeight}}; color: {{o.emColor}};">one</em> more word in italics.</p>
+<p style="margin: 0;">and a final short line.</p>
+
+<div style="margin-top: 48px; padding-top: 18px; border-top: 1px solid {{t.rule}}; font-family: {{o.meta}}; font-size: {{o.metaSize}}; font-weight: {{o.metaWeight}}; line-height: 1.6; color: {{t.ink3}};">
+<p style="margin: 0;"><span style="color: {{t.accent}};">1</span>  a footnote, at meta size.</p>
+</div>
+</article>
+</sc-if>
+
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"view":{"editor":"enum","options":["home","garden","projects","readme","project","note"],"default":"home","section":"Page"},"font":{"editor":"enum","options":["Space titles · Geist text","Geist titles · Space text","Space Mono","Geist Mono","Fragment Mono"],"default":"Space Mono","section":"Type"},"palette":{"editor":"enum","options":["paper","oat","sage","clay","heather","indigo","straw"],"default":"clay","section":"Theme"},"dark":{"editor":"boolean","default":false,"section":"Theme"},"$preview":{"width":1280,"height":3000}}'>
+class Component extends DCLogic {
+  palettes() {
+    return {
+      paper:   { name: 'paper (now)', bg: '#F8F7F4', soft: '#EEECE5', rule: '#E2E0D8', ink: '#1B1B19', ink2: '#4F4F49', ink3: '#6B6B64', accent: '#2F7D32', dead: '#A0442C' },
+      oat:     { name: 'oat & walnut', bg: '#F3EDE3', soft: '#EAE2D4', rule: '#E2D8C8', ink: '#3B2F28', ink2: '#5E5046', ink3: '#76675B', accent: '#4F6B49', dead: '#9A4E34' },
+      sage:    { name: 'sage & forest', bg: '#EDF0E8', soft: '#E3E8DC', rule: '#D9DFD2', ink: '#27352B', ink2: '#4C5A50', ink3: '#5E6A63', accent: '#3F6A3B', dead: '#9A4F35' },
+      clay:    { name: 'clay & umber (v1)', bg: '#F5EAE3', soft: '#EEE0D7', rule: '#E8D8CE', ink: '#3A2925', ink2: '#5F4842', ink3: '#7A615A', accent: '#566B33', dead: '#9A4232',
+                 dark: { bg: '#121311', soft: '#1F201D', rule: '#2A2B28', ink: '#F1E4DC', ink2: '#CDB8AD', ink3: '#A08A80', accent: '#A9BD7E', dead: '#E59A82' } },
+      heather: { name: 'heather & aubergine', bg: '#F0EDF2', soft: '#E7E3EB', rule: '#DEDAE3', ink: '#2E2937', ink2: '#524B5C', ink3: '#6B6475', accent: '#4C6B52', dead: '#99493A' },
+      indigo:  { name: 'linen & indigo', bg: '#F1EFE8', soft: '#E7E4DB', rule: '#DEDBD1', ink: '#22304A', ink2: '#465270', ink3: '#5F6884', accent: '#4F6B3A', dead: '#9C4E35' },
+      straw:   { name: 'straw & bark', bg: '#F6F0DC', soft: '#EEE6CC', rule: '#E6DCBF', ink: '#38321F', ink2: '#5B5340', ink3: '#736A52', accent: '#4F6B3E', dead: '#9A4C30' }
+    };
+  }
+  isDark() {
+    const st = this.state || {};
+    return st.theme ? st.theme === 'dark' : (this.props.dark ?? false);
+  }
+  palette() {
+    const st = this.state || {};
+    const all = this.palettes();
+    const p = all[st.pal || this.props.palette || 'clay'] || all.clay;
+    const textOnly = (st.scope || 'both') === 'text';
+    if (this.isDark()) {
+      const base = { bg: '#121311', soft: '#1F201D', ink: '#E9E8E3', ink2: '#B3B2AB', ink3: '#8E8D86', rule: '#2A2B28', dead: '#E58A70', accent: '#5BD08A' };
+      if (!p.dark) return base;
+      return textOnly ? Object.assign({}, p.dark, { bg: base.bg, soft: base.soft, rule: base.rule }) : Object.assign({}, p.dark);
+    }
+    if (textOnly) {
+      return Object.assign({}, p, { bg: all.paper.bg, soft: all.paper.soft, rule: all.paper.rule });
+    }
+    return Object.assign({}, p);
+  }
+
+
+  componentDidMount() {
+    this.timers = [];
+    this.reduce = typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+  componentWillUnmount() {
+    this.clear();
+  }
+  clear() {
+    (this.timers || []).forEach((id) => clearTimeout(id));
+    this.timers = [];
+  }
+  faces() {
+    return {
+      space: { name: 'Space Mono', css: "'Space Mono', ui-monospace, Menlo, monospace", weights: [400, 700], italic: true,
+        titleSize: '28px', headSize: '16px', listSize: '14px', track: { thin: '-0.01em', regular: '-0.01em', bold: '-0.01em' },
+        bodySize: '14px', lh: '1.8', ledeSize: '15px', smallSize: '13px', metaSize: '12px', quoteSize: '15px' },
+      geist: { name: 'Geist Mono', css: "'Geist Mono', ui-monospace, Menlo, monospace", weights: 'variable', italic: false,
+        titleSize: '34px', headSize: '16px', listSize: '14px', track: { thin: '-0.03em', regular: '-0.02em', bold: '-0.015em' },
+        bodySize: '14px', lh: '1.8', ledeSize: '15px', smallSize: '13px', metaSize: '12px', quoteSize: '16px' },
+      fragment: { name: 'Fragment Mono', css: "'Fragment Mono', ui-monospace, Menlo, monospace", weights: [400], italic: true,
+        titleSize: '28px', headSize: '17px', listSize: '15px', track: { thin: '0', regular: '0', bold: '0' },
+        bodySize: '15px', lh: '1.75', ledeSize: '16px', smallSize: '14px', metaSize: '13px', quoteSize: '16px' }
+    };
+  }
+  wt(face, level) {
+    const want = { thin: 200, light: 300, regular: 400, medium: 500, bold: 700 }[level];
+    if (face.weights === 'variable') return String(level === 'bold' ? 600 : want);
+    return String(level === 'bold' ? face.weights[face.weights.length - 1] : 400);
+  }
+  presets() {
+    return [
+      { name: 'Space titles · Geist text', d: 'space', x: 'geist', tw: 'bold', xw: 'regular' },
+      { name: 'Geist titles · Space text', d: 'geist', x: 'space', tw: 'thin', xw: 'regular' },
+      { name: 'Space Mono', d: 'space', x: 'space', tw: 'bold', xw: 'regular' },
+      { name: 'Geist Mono', d: 'geist', x: 'geist', tw: 'thin', xw: 'regular' },
+      { name: 'Fragment Mono', d: 'fragment', x: 'fragment', tw: 'regular', xw: 'regular' }
+    ];
+  }
+  choice() {
+    const st = this.state || {};
+    const ps = this.presets();
+    const p = ps.filter((x) => x.name === (this.props.font || 'Space Mono'))[0] || ps[0];
+    return { d: st.d || p.d, x: st.x || p.x, tw: st.tw || p.tw, xw: st.xw || p.xw };
+  }
+  spec() {
+    const t = this.palette();
+    const F = this.faces();
+    const c = this.choice();
+    const D = F[c.d] || F.space;
+    const X = F[c.x] || F.geist;
+    const xVar = X.weights === 'variable';
+    const bodyWeight = this.wt(X, c.xw);
+    const o = {
+      // titles & name: the name/breadcrumb, list titles, page titles, headings
+      title: D.css, titleSize: D.titleSize, titleWeight: this.wt(D, c.tw), titleTrack: D.track[c.tw] || '0',
+      head: D.css, headSize: D.headSize, headWeight: this.wt(D, 'bold'),
+      listFont: D.css, listSize: D.listSize, listWeight: this.wt(D, 'regular'),
+      brandFont: D.css, brandWeight: this.wt(D, 'thin'),
+      variable: D.weights === 'variable',
+      // text: paragraphs, dates, tags, meta lines
+      body: X.css, bodySize: X.bodySize, bodyWeight: bodyWeight, lh: X.lh,
+      ledeSize: X.ledeSize, ledeWeight: this.wt(X, 'light'), smallSize: X.smallSize,
+      meta: X.css, metaSize: X.metaSize, metaWeight: this.wt(X, 'light'),
+      strongWeight: this.wt(X, 'bold'), strongColor: X.weights.length === 1 ? t.accent : t.ink,
+      emFont: X.css, emSize: '1em', emStyle: X.italic ? 'italic' : 'normal',
+      emWeight: X.italic ? bodyWeight : (c.xw === 'light' ? '400' : '500'), emColor: 'inherit',
+      quoteFont: X.css, quoteSize: X.quoteSize, quoteStyle: X.italic ? 'italic' : 'normal', quoteWeight: this.wt(X, 'light')
+    };
+    o.rowMetaSize = c.d === c.x ? D.listSize : X.metaSize;
+    const missing = (face, level) => face.weights !== 'variable' && String({ thin: 200, light: 300, regular: 400, bold: 700 }[level]) !== this.wt(face, level)
+      ? ' (' + face.name.toLowerCase() + ' has no ' + level + ')' : '';
+    o.inUse = 'titles & name: ' + D.name.toLowerCase() + ' ' + o.titleWeight + missing(D, c.tw) + ', headings ' + o.headWeight + ', name ' + o.brandWeight
+      + ' · text: ' + X.name.toLowerCase() + ' ' + bodyWeight + missing(X, c.xw) + (X.italic ? ', with italics' : ', no italics');
+    return o;
+  }
+
+  nav(v, arg) {
+    const st = this.state || {};
+    const cur = st.view || this.props.view || 'home';
+    this.clear();
+    const anim = !this.reduce;
+    const arrive = (extra) => {
+      this.setState(Object.assign({ leaving: null, opening: null, exiting: false, exitTo: null, returning: null, grow: false, enter: !anim, fan: !anim, titleIn: !anim, crumbIn: true }, extra));
+      if (anim) this.timers.push(setTimeout(() => this.setState({ enter: true, fan: true, titleIn: true, crumbIn: true, grow: false }), 40));
+    };
+    const target = v === 'project' ? { view: v, proj: arg } : (v === 'note' ? { view: v, noteIdx: arg } : { view: v });
+    if (!anim) { arrive(target); return; }
+    if (cur === 'home' && (v === 'garden' || v === 'projects' || v === 'readme')) {
+      this.setState({ leaving: v });
+      this.timers.push(setTimeout(() => arrive(target), 360));
+      return;
+    }
+    if (v === 'home' && (cur === 'garden' || cur === 'projects' || cur === 'readme')) target.returning = cur;
+    if ((cur === 'note' || cur === 'project') && (v === 'garden' || v === 'projects')) target.grow = true;
+    if (cur === 'home') { arrive(target); return; }
+    this.setState({ exiting: true, exitTo: v });
+    this.timers.push(setTimeout(() => arrive(target), 180));
+  }
+  openFrom(ev, kind, key) {
+    const st = this.state || {};
+    const cur = st.view || this.props.view || 'home';
+    const ok = (kind === 'note' && (cur === 'garden' || cur === 'project')) || (kind === 'project' && cur === 'projects');
+    const btn = ev && ev.currentTarget;
+    const main = btn && btn.closest ? btn.closest('main') : null;
+    const title = btn && btn.querySelector ? btn.querySelector('.rt') : null;
+    if (this.reduce || !ok || !main || !title) { this.nav(kind, key); return; }
+    const o = this.spec();
+    const mr = main.getBoundingClientRect();
+    const r = title.getBoundingClientRect();
+    const k = mr.width ? main.offsetWidth / mr.width : 1;
+    const scale = parseFloat(o.titleSize) / parseFloat(o.listSize);
+    const dx = -(r.left - mr.left) * k;
+    const settle = (1.5 - 1.15) / 2 * parseFloat(o.listSize);
+    const dy = 58 - (r.top - mr.top) * k - settle;
+    const fromDetail = cur === 'project';
+    this.clear();
+    this.setState({
+      opening: kind + ':' + key, crumbIn: !fromDetail,
+      openTf: 'translate(' + Math.round(dx) + 'px, ' + Math.round(dy) + 'px) scale(' + (Math.round(scale * 1000) / 1000) + ')',
+      openW: Math.round(main.offsetWidth / scale) + 'px'
+    });
+    this.timers.push(setTimeout(() => {
+      const extra = kind === 'note' ? { noteIdx: key } : { proj: key };
+      this.setState(Object.assign({ view: kind, opening: null, leaving: null, exiting: false, returning: null, grow: false, enter: false, titleIn: true, fan: true, crumbIn: !fromDetail }, extra));
+      this.timers.push(setTimeout(() => this.setState({ enter: true, crumbIn: true }), 60));
+    }, 500));
+  }
+  notes(t) {
+    const tag = { note: 'note', log: 'log', experiment: 'exp', 'didn’t work': 'dead' };
+    return [
+      ['a note', '2026-10-24', 'note', 'intercropping'],
+      ['a note about motif', '2026-10-24', 'note', 'motif'],
+      ['a running log, with a longer title that wraps onto a second line', '2026-10-20', 'log', 'tributary'],
+      ['another running log', '2026-10-14', 'log', 'tributary'],
+      ['a note with a small experiment in it', '2026-10-12', 'note', 'intercropping'],
+      ['an experiment', '2026-10-05', 'experiment', 'intercropping'],
+      ['book notes', '2026-09-20', 'note', 'intercropping'],
+      ['a running list', '2026-09-12', 'log', 'intercropping'],
+      ['an experiment that didn’t work', '2026-09-03', 'didn’t work', 'intercropping'],
+      ['a note', '2026-08-28', 'note', 'intercropping'],
+      ['a running log', '2026-08-19', 'log', 'intercropping'],
+      ['a note', '2026-08-06', 'note', 'tributary']
+    ].map((n, i) => ({
+      i: i, title: n[0], iso: n[1], type: n[2], proj: n[3], tag: '[' + tag[n[2]] + ']',
+      tagColor: n[2] === 'experiment' ? t.accent : (n[2] === 'didn’t work' ? t.dead : t.ink2),
+      open: (ev) => this.openFrom(ev, 'note', i)
+    }));
+  }
+  renderVals() {
+    const t = this.palette();
+    const st = this.state || {};
+    const o = this.spec();
+    const c = this.choice();
+    const view = st.view || this.props.view || 'home';
+    const go = (v, arg) => () => this.nav(v, arg);
+    const opening = st.opening || null;
+    const exiting = !!st.exiting;
+    const hidden = st.enter === false;
+    const flying = (key) => opening === key;
+    const entries = this.notes(t);
+    const note = entries[typeof st.noteIdx === 'number' ? st.noteIdx : 0];
+    const P = {
+      motif: { name: 'motif', short: 'a notes app that turned into questions about memory', desc: 'motif started as an app for the avalanche of information we take in every day: catch the bits that spark a thought, connect them across sources, and find them again later. along the way it turned into an exploration of remembering, forgetting, retrieval, attention and context.', meta: 'started 2026-10' },
+      tributary: { name: 'tributary', short: 'edge sensor data, made into datasets you can train on', desc: 'sensor data from unreliable edge devices to training-ready datasets, rebuilt exactly, months later.', meta: 'started 2026-10' },
+      intercropping: { name: 'intercropping', short: 'standalone notes, book notes, and the rest', desc: 'standalone notes, book notes, and everything in between.', meta: 'started 2026-08' }
+    };
+    const keys = ['motif', 'tributary', 'intercropping'];
+    const pr = Object.assign({}, P[st.proj] || P.tributary);
+
+    // one motion vocabulary: leave fast (160ms, together), arrive slow (280ms, one after another, 6px rise)
+    const row = (i, key, base) => {
+      if (opening) return flying(key)
+        ? { op: '1', rise: '0px', dur: '0ms', tdur: '0ms', delay: '0ms' }
+        : { op: '0', rise: '0px', dur: '160ms', tdur: '0ms', delay: '0ms' };
+      if (exiting) return { op: '0', rise: '0px', dur: '160ms', tdur: '0ms', delay: '0ms' };
+      if (hidden) return { op: '0', rise: '6px', dur: '0ms', tdur: '0ms', delay: '0ms' };
+      return { op: '1', rise: '0px', dur: '280ms', tdur: '380ms', delay: ((base || 0) + Math.min(i, 10) * 45) + 'ms' };
+    };
+    const fly = (key, rest) => ({
+      metaOp: flying(key) ? '0' : '1',
+      tf: flying(key) ? st.openTf : 'none',
+      fw: flying(key) ? o.titleWeight : o.listWeight,
+      fwT: o.variable ? '420ms cubic-bezier(.2,.7,.2,1) 60ms' : '0ms',
+      ls: flying(key) ? o.titleTrack : '0em',
+      lh: flying(key) ? '1.15' : '1.5',
+      ul: flying(key) ? 'transparent' : 'currentColor',
+      tw: flying(key) ? st.openW : 'auto',
+      flex: flying(key) ? '0 0 auto' : rest
+    });
+
+    const leaving = st.leaving || null;
+    const returning = st.returning || null;
+    const fanOff = st.fan === false;
+    const others = ['garden', 'projects', 'readme'].filter((k) => k !== returning);
+    const paths = ['garden', 'projects', 'readme'].map((k, i) => {
+      const chosen = leaving === k;
+      const back = returning === k;
+      let op, dy, delay;
+      if (leaving) { op = chosen ? '1' : '0'; dy = chosen ? (-44 * i) + 'px' : '0px'; delay = '0ms'; }
+      else if (fanOff) { op = back ? '1' : '0'; dy = back ? (-44 * i) + 'px' : '0px'; delay = '0ms'; }
+      else { op = '1'; dy = '0px'; delay = returning ? (back ? '0ms' : (160 + others.indexOf(k) * 80) + 'ms') : (i * 80) + 'ms'; }
+      return { label: k, row: String(i + 1), go: go(k), op: op, dy: dy, delay: delay, color: (chosen || (back && fanOff)) ? t.ink : t.ink2 };
+    });
+
+    const isList = view === 'garden' || view === 'projects' || view === 'readme';
+    const isDetail = view === 'note' || view === 'project';
+    const parent = view === 'project' ? 'projects' : 'garden';
+    const small = Math.round(parseFloat(o.bodySize) / 27 * 1000) / 1000;
+    const nEntries = entries.length;
+    return {
+      t: t,
+      themeName: this.isDark() ? 'dark' : 'light',
+      o: o,
+      presets: this.presets().map((p) => {
+        const on = p.d === c.d && p.x === c.x && p.tw === c.tw && p.xw === c.xw;
+        return { name: p.name, on: on ? 'true' : 'false', color: on ? t.ink : t.ink2, deco: on ? 'underline' : 'none',
+          pick: () => this.setState({ d: p.d, x: p.x, tw: p.tw, xw: p.xw }) };
+      }),
+      dFonts: ['space', 'geist', 'fragment'].map((k) => {
+        const f = this.faces()[k]; const on = c.d === k;
+        return { name: f.name, css: f.css, on: on ? 'true' : 'false', color: on ? t.ink : t.ink2, deco: on ? 'underline' : 'none', pick: () => this.setState({ d: k }) };
+      }),
+      xFonts: ['space', 'geist', 'fragment'].map((k) => {
+        const f = this.faces()[k]; const on = c.x === k;
+        return { name: f.name, css: f.css, on: on ? 'true' : 'false', color: on ? t.ink : t.ink2, deco: on ? 'underline' : 'none', pick: () => this.setState({ x: k }) };
+      }),
+      tWeights: ['thin', 'regular', 'bold'].map((k) => {
+        const on = c.tw === k;
+        return { name: k, on: on ? 'true' : 'false', color: on ? t.ink : t.ink2, deco: on ? 'underline' : 'none', pick: () => this.setState({ tw: k }) };
+      }),
+      pals: Object.keys(this.palettes()).map((k) => {
+        const p = this.palettes()[k]; const on = (st.pal || this.props.palette || 'clay') === k;
+        return { name: p.name, bg: p.bg, ink: p.ink, on: on ? 'true' : 'false', color: on ? t.ink : t.ink2, deco: on ? 'underline' : 'none', pick: () => this.setState({ pal: k }) };
+      }),
+      themes: ['light', 'dark'].map((k) => {
+        const on = (this.isDark() ? 'dark' : 'light') === k;
+        return { name: k, on: on ? 'true' : 'false', color: on ? t.ink : t.ink2, deco: on ? 'underline' : 'none', pick: () => this.setState({ theme: k }) };
+      }),
+      scopes: [['both', 'background + text'], ['text', 'text only']].map((x) => {
+        const on = (st.scope || 'both') === x[0];
+        return { name: x[1], on: on ? 'true' : 'false', color: on ? t.ink : t.ink2, deco: on ? 'underline' : 'none', pick: () => this.setState({ scope: x[0] }) };
+      }),
+      xWeights: ['light', 'regular'].map((k) => {
+        const on = c.xw === k;
+        return { name: k, on: on ? 'true' : 'false', color: on ? t.ink : t.ink2, deco: on ? 'underline' : 'none', pick: () => this.setState({ xw: k }) };
+      }),
+      v: {
+        home: view === 'home', garden: view === 'garden', projects: view === 'projects',
+        readme: view === 'readme', project: view === 'project', note: view === 'note'
+      },
+      showCrumb: isList,
+      showSmall: isDetail,
+      crumbLabel: view,
+      crumbTf: ((opening && isList) || st.grow) ? 'scale(' + small + ')' : 'none',
+      crumbDelay: opening ? '60ms' : '0ms',
+      crumbHere: opening ? t.ink2 : t.ink,
+      smallOp: exiting && st.exitTo === 'home' ? '0' : '1',
+      parentOp: st.crumbIn === false ? '0' : '1',
+      parentLabel: parent,
+      goParent: go(parent),
+      goHome: go('home'),
+      key: (opening || exiting) ? { op: '0', dur: '160ms', delay: '0ms' } : (hidden ? { op: '0', dur: '0ms', delay: '0ms' } : { op: '1', dur: '280ms', delay: (Math.min(nEntries, 10) * 45 + 60) + 'ms' }),
+      nameColor: leaving || (returning && fanOff) ? t.ink2 : t.ink,
+      flowIn: (exiting || opening) ? 'out' : (hidden ? '0' : '1'),
+      titleOp: ((opening && view === 'project') || (exiting && isDetail)) ? '0' : (st.titleIn === false ? '0' : '1'),
+      titleDur: (opening || exiting) ? '160ms' : '320ms',
+      paths: paths,
+      entries: entries.map((e, i) => Object.assign({}, e, fly('note:' + e.i, '1 1 280px'), row(i, 'note:' + e.i))),
+      projects: keys.map((k, i) => Object.assign({}, P[k], fly('project:' + k, '0 0 150px'), row(i, 'project:' + k), { open: (ev) => this.openFrom(ev, 'project', k) })),
+      note: note,
+      pr: Object.assign(pr, {
+        notes: entries.filter((e) => e.proj === pr.name).map((e, i) => Object.assign({}, e, fly('note:' + e.i, '1 1 280px'), row(i, 'note:' + e.i, 140))),
+        meta: entries.filter((e) => e.proj === pr.name).length + (entries.filter((e) => e.proj === pr.name).length === 1 ? ' note' : ' notes') + ' · ' + pr.meta
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

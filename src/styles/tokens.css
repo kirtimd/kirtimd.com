@@ -1,0 +1,112 @@
+/*
+  kirtimd design tokens: the only place fonts, colours, sizes and motion are named.
+  Change a value here and the whole site follows. See DESIGN.md for the why.
+*/
+
+/* ---------- type ----------
+   v1: Space Mono everywhere.
+   Two kept alternatives below. To switch, swap the two font lines and the
+   weight block for the set you want (and load that font in the <head>).   */
+
+:root {
+  /* titles & name: the name/breadcrumb, list titles, page titles, headings */
+  /* --font-space-mono comes from Astro's font loader (astro.config.mjs): the
+     self-hosted face plus a size-adjusted local fallback, so nothing shifts. */
+  --font-titles: var(--font-space-mono, 'Space Mono', ui-monospace, Menlo, monospace);
+  /* text: paragraphs, dates, tags, meta lines */
+  --font-text: var(--font-space-mono, 'Space Mono', ui-monospace, Menlo, monospace);
+
+  --weight-name: 400;      /* Space Mono has 400 and 700 only */
+  --weight-title: 700;
+  --weight-heading: 700;
+  --weight-list: 400;
+  --weight-text: 400;
+  --weight-lede: 400;
+  --weight-meta: 400;
+  --weight-strong: 700;
+  --em-style: italic;      /* Space Mono has italics */
+  --em-weight: 400;
+  --track-title: -0.01em;
+
+  /* --- kept for later: Geist Mono (elegant; variable 100–900; no italics) ---
+  --font-titles: 'Geist Mono', ui-monospace, Menlo, monospace;
+  --font-text: 'Geist Mono', ui-monospace, Menlo, monospace;
+  --weight-name: 200; --weight-title: 200; --weight-heading: 600; --weight-list: 400;
+  --weight-text: 400; --weight-lede: 300; --weight-meta: 300; --weight-strong: 600;
+  --em-style: normal; --em-weight: 500; --track-title: -0.03em;
+  --size-title: 34px;
+  */
+
+  /* --- kept for later / safest fallback: Fragment Mono (one weight, italics) ---
+  --font-titles: 'Fragment Mono', ui-monospace, Menlo, monospace;
+  --font-text: 'Fragment Mono', ui-monospace, Menlo, monospace;
+  --weight-name: 400; --weight-title: 400; --weight-heading: 400; --weight-list: 400;
+  --weight-text: 400; --weight-lede: 400; --weight-meta: 400; --weight-strong: 400;
+  --em-style: italic; --em-weight: 400; --track-title: 0;
+  --strong-color: var(--accent);   (no bold, so bold leans on colour)
+  --size-title: 28px; --size-heading: 17px; --size-list: 15px; --size-text: 15px;
+  --size-lede: 16px; --size-meta: 13px; --leading-text: 1.75;
+  */
+
+  /* sizes (Space Mono) */
+  --size-name: 27px;       /* the name and the big breadcrumb */
+  --size-title: 28px;      /* note and project titles */
+  --size-heading: 16px;    /* h2 inside notes */
+  --size-list: 14px;       /* list titles; dates and tags match it when one font is used */
+  --size-text: 14px;
+  --size-lede: 15px;       /* first paragraph of a note, project descriptions, readme intro */
+  --size-meta: 12px;       /* planted/tended lines, key line, footnotes */
+  --size-quote: 15px;
+  --leading-text: 1.8;
+  --leading-title: 1.15;
+  --leading-list: 1.5;
+
+  /* ---------- colour: clay & umber (v1) ----------
+     kept options (light): paper #F8F7F4 / ink #1B1B19 (the original), oat, sage,
+     heather, linen & indigo, straw. All are on the design board.            */
+  --paper: #F5EAE3;        /* clay */
+  --soft:  #EEE0D7;
+  --ink:   #3A2925;        /* umber */
+  --ink-2: #5F4842;
+  --ink-3: #7A615A;
+  --rule:  #E8D8CE;
+  --accent: #566B33;       /* olive: links inside writing, and [exp] only */
+  --dead:  #9A4232;        /* rust: [dead] */
+  --strong-color: var(--ink);
+
+  /* ---------- layout ---------- */
+  --column: 640px;
+  --gutter: 24px;
+  --page-top: 112px;
+  --hit: 44px;             /* minimum touch target */
+
+  /* ---------- motion ---------- */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --leave: 160ms;          /* everything leaving fades out together */
+  --arrive: 280ms;         /* arriving items fade in... */
+  --arrive-move: 380ms;    /* ...and rise this long */
+  --rise: 6px;
+  --stagger-rows: 45ms;    /* list rows, capped at 10 */
+  --stagger-blocks: 70ms;  /* note paragraphs, capped at 8 */
+  --stagger-paths: 80ms;   /* the three paths on home */
+  --slide: 320ms;          /* a home path sliding into the breadcrumb */
+  --flight: 420ms;         /* a title flying from a list to its page */
+  --flight-delay: 60ms;
+}
+
+/* dark: the neutral dark background, with clay-cream inks */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #121311; --soft: #1F201D; --ink: #F1E4DC; --ink-2: #CDB8AD; --ink-3: #A08A80;
+    --rule: #2A2B28; --accent: #A9BD7E; --dead: #E59A82;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #121311; --soft: #1F201D; --ink: #F1E4DC; --ink-2: #CDB8AD; --ink-3: #A08A80;
+  --rule: #2A2B28; --accent: #A9BD7E; --dead: #E59A82;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --leave: 0ms; --arrive: 0ms; --arrive-move: 0ms; --slide: 0ms; --flight: 0ms;
+          --flight-delay: 0ms; --stagger-rows: 0ms; --stagger-blocks: 0ms; --stagger-paths: 0ms; --rise: 0px; }
+}

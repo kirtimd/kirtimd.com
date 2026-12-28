@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kirtimd — design decisions, v1</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&amp;display=swap">
+<style>
+body{margin:0}
+.d h2{margin:44px 0 12px;font-size:16px;font-weight:700;line-height:1.4}
+.d p{margin:0 0 10px}
+.d ul{margin:0;padding-left:20px}
+.d li{margin:0 0 10px;padding-left:4px}
+.d li::marker{color:#8E8D86}
+</style>
+</helmet>
+<div class="d" style="width: 800px; min-height: 1240px; box-sizing: border-box; padding: 64px 56px 80px; background-color: #F5EAE3; color: #3A2925; font-family: 'Space Mono', ui-monospace, Menlo, monospace; font-synthesis: none; font-size: 14px; line-height: 1.75;">
+
+<h1 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2;">design decisions, v1</h1>
+<p style="margin: 10px 0 0; font-size: 12px; color: #6B6B64;">what’s settled for the first release, and what’s kept for later. updated 2026-12-09.</p>
+
+<h2>type</h2>
+<ul>
+<li><strong>chosen: Space Mono, everywhere.</strong> name 400 · titles 700 · headings 700 · text 400 · <em>italics</em> for emphasis and quotes.</li>
+</ul>
+<p style="margin: 6px 0 18px 24px; padding: 14px 18px; background-color: #EEE0D7; font-size: 20px; line-height: 1.4;"><span style="color: #4F4F49;">kirtimd/garden</span><br><span style="font-size: 28px; font-weight: 700; letter-spacing: -0.01em;">hello, garden</span><br><span style="font-size: 14px;">notes go up early and get rewritten. nothing here is <em>finished</em>.</span></p>
+<ul>
+<li><strong>kept for a later redesign: Geist Mono.</strong> elegant where Space Mono makes a statement. titles thin 200 · headings 600 · text 400, light 300 for intros and dates. no italics, so emphasis uses weight 500. it also pairs with Space Mono either way round: the presets on the font board show both.</li>
+</ul>
+<p style="margin: 6px 0 18px 24px; padding: 14px 18px; background-color: #EEE0D7; font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 20px; line-height: 1.4;"><span style="font-weight: 200; color: #4F4F49;">kirtimd/garden</span><br><span style="font-size: 34px; font-weight: 200; letter-spacing: -0.03em;">hello, garden</span><br><span style="font-size: 14px;">notes go up early and get rewritten. nothing here is <span style="font-weight: 500;">finished</span>.</span></p>
+<ul>
+<li><strong>also kept: Fragment Mono.</strong> the original face, and the safest fallback. one weight and italics, so bold leans on colour.</li>
+<li><strong>switching later</strong> means changing the two font tokens (titles, text) and their weights. nothing else in the site names a font.</li>
+</ul>
+
+<h2>colour</h2>
+<ul>
+<li><strong>v1: clay &amp; umber.</strong> clay paper #F5EAE3, umber ink #3A2925, warm greys #5F4842 and #7A615A, rules #E8D8CE.</li>
+<li><strong>dark: the neutral dark background</strong> #121311, with clay-cream ink #F1E4DC and warm greys #CDB8AD and #A08A80.</li>
+<li><span style="color: #566B33;">olive #566B33</span> (dark #A9BD7E) only for links inside writing and the <span style="color: #566B33;">[exp]</span> tag. <span style="color: #9A4232;">rust #9A4232</span> (dark #E59A82) for [dead].</li>
+<li>everything else you can click gets a thin dark underline on hover.</li>
+<li>kept as options: paper (the original off-white), oat, sage, heather, linen &amp; indigo, straw. all on the site board.</li>
+</ul>
+
+<h2>structure</h2>
+<ul>
+<li>home: <strong>kirtimd</strong> with /garden, /projects, /readme stacked off the name.</li>
+<li>garden, projects, readme: the name becomes a big breadcrumb (kirtimd/garden), with the list or text below. garden rows read date · title · [tag].</li>
+<li>a note or a project: a small breadcrumb (kirtimd/garden or kirtimd/projects) and a big title. the breadcrumb never goes deeper than one level.</li>
+</ul>
+
+<h2>motion</h2>
+<ul>
+<li>leaving: 160ms, everything together. moving: 320–420ms on one curve, cubic-bezier(.2,.7,.2,1). arriving: 280ms, one item after another, 45–80ms apart, with a 6px rise. only the first 8 paragraphs or 10 rows are staggered.</li>
+<li>opening a note: the underline clears, the title turns bold, then the breadcrumb shrinks while the title lifts into place and the body follows.</li>
+<li>with reduced motion turned on, every change is instant.</li>
+</ul>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":1240}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

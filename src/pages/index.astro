@@ -1,0 +1,14 @@
+---
+// phase 1 placeholder: proves fonts, tokens and all three collections load.
+// replaced by the real home page in phase 3.
+import Base from '../layouts/Base.astro';
+import { getNotes, getProjects, getReadme } from '../lib/content';
+
+const [notes, projects, readme] = await Promise.all([getNotes(), getProjects(), getReadme()]);
+---
+
+<Base title="kirtimd">
+  <h1>kirtimd</h1>
+  <p>notes: {notes.length} · projects: {projects.map((p) => p.data.title).join(', ')} · readme links: {readme.data.links.length}</p>
+  <p><em>italic</em> · <strong>bold</strong> · <strong><em>bold italic</em></strong></p>
+</Base>
