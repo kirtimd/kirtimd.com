@@ -375,18 +375,18 @@ class Component extends DCLogic {
   notes(t) {
     const tag = { note: 'note', log: 'log', experiment: 'exp', 'didn’t work': 'dead' };
     return [
-      ['a note', '2026-10-24', 'note', 'intercropping'],
-      ['a note about motif', '2026-10-24', 'note', 'motif'],
-      ['a running log, with a longer title that wraps onto a second line', '2026-10-20', 'log', 'tributary'],
-      ['another running log', '2026-10-14', 'log', 'tributary'],
-      ['a note with a small experiment in it', '2026-10-12', 'note', 'intercropping'],
-      ['an experiment', '2026-10-05', 'experiment', 'intercropping'],
-      ['book notes', '2026-09-20', 'note', 'intercropping'],
-      ['a running list', '2026-09-12', 'log', 'intercropping'],
-      ['an experiment that didn’t work', '2026-09-03', 'didn’t work', 'intercropping'],
-      ['a note', '2026-08-28', 'note', 'intercropping'],
-      ['a running log', '2026-08-19', 'log', 'intercropping'],
-      ['a note', '2026-08-06', 'note', 'tributary']
+      ['hello, garden', '2026-10-24', 'note', 'intercropping'],
+      ['motif: [what it is, in a paragraph]', '2026-10-24', 'note', 'motif'],
+      ['who is tributary for? framing a robot-fleet data platform', '2026-10-20', 'log', 'tributary'],
+      ['designing for devices that drop data', '2026-10-14', 'log', 'tributary'],
+      ['hebb’s cell assemblies, with a 30-neuron toy sim', '2026-10-12', 'note', 'intercropping'],
+      ['rules for a notebook with no screens allowed', '2026-10-05', 'experiment', 'intercropping'],
+      ['[book notes: title, author]', '2026-09-20', 'note', 'intercropping'],
+      ['neuroscience lectures, 2026: the running list', '2026-09-12', 'log', 'intercropping'],
+      ['[an experiment that didn’t work]', '2026-09-03', 'didn’t work', 'intercropping'],
+      ['place cells, grid cells, and the map you can’t see', '2026-08-28', 'note', 'intercropping'],
+      ['three weeks with a paper notebook', '2026-08-19', 'log', 'intercropping'],
+      ['why clocks drift, and why robots care', '2026-08-06', 'note', 'tributary']
     ].map((n, i) => ({
       i: i, title: n[0], iso: n[1], type: n[2], proj: n[3], tag: '[' + tag[n[2]] + ']',
       tagColor: n[2] === 'experiment' ? t.accent : (n[2] === 'didn’t work' ? t.dead : t.ink2),
