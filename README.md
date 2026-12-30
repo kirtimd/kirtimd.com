@@ -14,3 +14,5 @@ npm run build    # astro check + static build into dist/
 - projects: `src/content/projects/*.md`
 - readme: `src/content/readme.md`
 - design: `DESIGN.md` is the spec; tokens live in `src/styles/tokens.css`
+- share cards and favicon: drawn at build time by `src/og/render.ts` (Space Mono
+  from `src/og/fonts/`, under the OFL; colours read from the tokens)

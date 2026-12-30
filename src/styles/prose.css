@@ -84,6 +84,8 @@
 .prose .footnotes ol { margin: 0; }
 .prose .footnotes li { margin: 0 0 8px; }
 .prose .footnotes p { margin: 0; }
+/* ink-3 on --soft falls short of AA, so code in a footnote steps up to ink-2 */
+.prose .footnotes code { color: var(--ink-2); }
 .prose .footnotes .data-footnote-backref { text-decoration: none; margin-left: 4px; }
 
 /* GFM footnotes add an `sr-only` heading */

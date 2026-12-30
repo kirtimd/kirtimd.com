@@ -11,14 +11,19 @@ interface Props {
   description?: string;
   /** og:type: website for the home and list pages, article for notes */
   type?: 'website' | 'article';
+  /** the Open Graph card; by default the one built for this path (src/pages/og) */
+  image?: string;
 }
 
 const {
   title,
   description = 'kirtimd: digital garden, experiments and notes',
   type = 'website',
+  image,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const path = Astro.url.pathname.replace(/^\/|\/$/g, '').replace(/\.html$/, '') || 'index';
+const card = new URL(image ?? `/og/${path}.png`, Astro.site);
 ---
 
 <!doctype html>
@@ -37,6 +42,15 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:type" content={type} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={card} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <Font cssVariable="--font-space-mono" preload={[{ weight: 400, style: 'normal' }]} />
     <!-- page transitions; browsers without view transitions get ordinary page loads -->
