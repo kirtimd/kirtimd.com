@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import BigCrumb from '../../components/BigCrumb.astro';
+import ProjectRows from '../../components/ProjectRows.astro';
+import { getProjects } from '../../lib/content';
+
+const projects = await getProjects();
+---
+
+<Base title="kirtimd/projects">
+  <BigCrumb here="projects" />
+  <h1 class="visually-hidden">projects</h1>
+  <ProjectRows projects={projects} />
+</Base>

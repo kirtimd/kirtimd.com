@@ -30,8 +30,9 @@ summarises the same decisions. Both come from the design canvas.
   (secondary) and #7A615A (tertiary), rules #E8D8CE.
 - **Dark (follows the system setting):** the neutral dark background #121311 with
   clay-cream ink #F1E4DC and warm greys #CDB8AD and #A08A80.
-- **Olive #566B33 (dark #A9BD7E) has exactly two jobs:** links inside writing
-  (olive and underlined) and the `[exp]` tag. **Rust #9A4232 (dark #E59A82)** is only
+- **Olive #566B33 (dark #A9BD7E) has exactly three jobs:** links inside writing
+  (olive and underlined, footnote markers included), the `[exp]` tag, and the
+  line beside a block quote. **Rust #9A4232 (dark #E59A82)** is only
   for `[dead]`.
 - Everything else you can click gets a thin dark underline on hover, never olive.
 - Text selection is inverse video: ink background, paper text.

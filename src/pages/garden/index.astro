@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import BigCrumb from '../../components/BigCrumb.astro';
+import NoteRows from '../../components/NoteRows.astro';
+import KeyLine from '../../components/KeyLine.astro';
+import { getNotes } from '../../lib/content';
+
+const notes = await getNotes();
+---
+
+<Base title="kirtimd/garden">
+  <BigCrumb here="garden" />
+  <h1 class="visually-hidden">garden</h1>
+  {notes.length > 0 ? (
+    <>
+      <NoteRows notes={notes} />
+      <KeyLine />
+    </>
+  ) : (
+    <p class="empty"><em>nothing planted yet. the first note is on its way.</em></p>
+  )}
+</Base>
+
+<style>
+  .empty { margin: 32px 0 0; color: var(--ink-3); }
+</style>

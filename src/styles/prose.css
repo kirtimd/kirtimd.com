@@ -1,0 +1,96 @@
+/* writing: note bodies and the readme. values come from tokens.css. */
+
+.prose > p,
+.prose > ul,
+.prose > ol { margin: 0 0 22px; }
+.prose > :last-child { margin-bottom: 0; }
+
+/* the first paragraph is the lede */
+.prose > p:first-child {
+  margin-bottom: 24px;
+  font-size: var(--size-lede);
+  font-weight: var(--weight-lede);
+  line-height: var(--leading-lede);
+}
+
+.prose h2 {
+  margin: 48px 0 14px;
+  font-family: var(--font-titles);
+  font-size: var(--size-heading);
+  font-weight: var(--weight-heading);
+  line-height: var(--leading-heading);
+}
+
+.prose ul,
+.prose ol { padding-left: 22px; }
+.prose li { margin: 0 0 12px; padding-left: 4px; }
+.prose li:last-child { margin-bottom: 0; }
+.prose li::marker { color: var(--ink-3); }
+
+/* links inside writing: olive and underlined */
+.prose a {
+  color: var(--accent);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.prose blockquote {
+  margin: 36px 0;
+  padding: 2px 0 2px 24px;
+  border-left: 2px solid var(--accent);
+  font-size: var(--size-quote);
+  font-style: var(--em-style);
+  line-height: var(--leading-quote);
+}
+.prose blockquote p { margin: 0 0 12px; }
+.prose blockquote p:last-child { margin: 0; }
+
+.prose code {
+  font-family: var(--font-text);
+  font-size: 0.95em;
+  padding: 1px 5px;
+  background: var(--soft);
+  border-radius: 3px;
+}
+.prose pre {
+  margin: 0 0 22px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  background: var(--soft);
+  border-radius: 3px;
+  font-size: var(--size-meta);
+  line-height: var(--leading-meta);
+}
+.prose pre code { padding: 0; background: none; font-size: inherit; }
+
+.prose hr { margin: 48px 0; border: 0; border-top: 1px solid var(--rule); }
+
+/* footnotes: the marker is a link, so it's olive; the notes sit under a rule at meta size */
+.prose sup { line-height: 0; }
+.prose sup a {
+  font-size: 0.7em;
+  text-decoration: none;
+  padding: 0 2px;
+}
+.prose .footnotes {
+  margin-top: 48px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+  font-size: var(--size-meta);
+  line-height: var(--leading-meta);
+  color: var(--ink-3);
+}
+.prose .footnotes ol { margin: 0; }
+.prose .footnotes li { margin: 0 0 8px; }
+.prose .footnotes p { margin: 0; }
+.prose .footnotes .data-footnote-backref { text-decoration: none; margin-left: 4px; }
+
+/* GFM footnotes add an `sr-only` heading */
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}

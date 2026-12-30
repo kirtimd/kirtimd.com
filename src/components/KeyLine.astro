@@ -1,0 +1,14 @@
+---
+// the key under the garden list
+import Tag from './Tag.astro';
+---
+
+<p class="key meta">
+  <Tag type="exp" /> experiment · <Tag type="note" /> note · <Tag type="log" /> running log · <Tag type="dead" /> didn’t work, kept anyway
+</p>
+
+<style>
+  .key { margin: 22px 0 0; }
+  /* the key is quiet: only [exp] and [dead] keep their colours */
+  .key :global(.tag-note), .key :global(.tag-log) { color: inherit; }
+</style>

@@ -1,0 +1,27 @@
+---
+// list pages: the name grows into a breadcrumb at the name's size, kirtimd/garden
+interface Props {
+  here: 'garden' | 'projects' | 'readme';
+}
+const { here } = Astro.props;
+---
+
+<nav aria-label="breadcrumb" class="crumb">
+  <a href="/" class="name">kirtimd</a><span class="slash" aria-hidden="true">/</span><span aria-current="page" class="here">{here}</span>
+</nav>
+
+<style>
+  .crumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    font-family: var(--font-titles);
+    font-size: var(--size-name);
+    font-weight: var(--weight-name);
+    letter-spacing: var(--track-name);
+    line-height: var(--leading-name);
+  }
+  .name, .here { display: inline-flex; align-items: center; min-height: var(--hit); }
+  .name { color: var(--ink-2); }
+  .slash { margin: 0 2px; color: var(--ink-3); }
+</style>

@@ -1,13 +1,21 @@
 ---
 import { Font } from 'astro:assets';
 import '../styles/global.css';
+import '../styles/prose.css';
 
 interface Props {
+  /** the full <title>: kirtimd, kirtimd/garden, hello, garden · kirtimd */
   title: string;
   description?: string;
+  /** og:type: website for the home and list pages, article for notes */
+  type?: 'website' | 'article';
 }
 
-const { title, description = 'kirti’s digital garden: notes and experiments while they’re still growing.' } = Astro.props;
+const {
+  title,
+  description = 'kirtimd: digital garden, experiments and notes',
+  type = 'website',
+} = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -19,6 +27,15 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="alternate" type="application/rss+xml" title="kirtimd" href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:site_name" content="kirtimd" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonical} />
+
     <Font cssVariable="--font-space-mono" preload={[{ weight: 400, style: 'normal' }]} />
   </head>
   <body>

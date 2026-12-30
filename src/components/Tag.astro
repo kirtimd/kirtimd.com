@@ -1,0 +1,17 @@
+---
+// [note] [log] [exp] [dead]. olive is only for [exp], rust only for [dead].
+import type { Note } from '../lib/content';
+interface Props {
+  type: Note['data']['type'];
+  class?: string;
+}
+const { type, class: className } = Astro.props;
+---
+
+<span class:list={['tag', `tag-${type}`, className]}>[{type}]</span>
+
+<style>
+  .tag { color: var(--ink-2); }
+  .tag-exp { color: var(--accent); }
+  .tag-dead { color: var(--dead); }
+</style>

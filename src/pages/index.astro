@@ -1,14 +1,35 @@
 ---
-// phase 1 placeholder: proves fonts, tokens and all three collections load.
-// replaced by the real home page in phase 3.
+// home: the name, with the three paths stacked off it and lined up on the slash
 import Base from '../layouts/Base.astro';
-import { getNotes, getProjects, getReadme } from '../lib/content';
-
-const [notes, projects, readme] = await Promise.all([getNotes(), getProjects(), getReadme()]);
+const paths = ['garden', 'projects', 'readme'] as const;
 ---
 
 <Base title="kirtimd">
-  <h1>kirtimd</h1>
-  <p>notes: {notes.length} · projects: {projects.map((p) => p.data.title).join(', ')} · readme links: {readme.data.links.length}</p>
-  <p><em>italic</em> · <strong>bold</strong> · <strong><em>bold italic</em></strong></p>
+  <h1 class="visually-hidden">kirtimd, a digital garden</h1>
+  <nav aria-label="sections" class="home">
+    <span class="name">kirtimd</span>
+    {paths.map((path, i) => (
+      <a href={`/${path}`} class="path" style={`grid-row: ${i + 1}`}>
+        <span class="slash" aria-hidden="true">/</span>{path}
+      </a>
+    ))}
+  </nav>
 </Base>
+
+<style>
+  .home {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: start;
+    align-items: center;
+    font-family: var(--font-titles);
+    font-size: var(--size-name);
+    font-weight: var(--weight-name);
+    letter-spacing: var(--track-name);
+    line-height: var(--leading-name);
+  }
+  .name, .path { display: inline-flex; align-items: center; min-height: var(--hit); }
+  .name { grid-column: 1; grid-row: 1; }
+  .path { grid-column: 2; color: var(--ink-2); }
+  .slash { margin: 0 2px; color: var(--ink-3); }
+</style>

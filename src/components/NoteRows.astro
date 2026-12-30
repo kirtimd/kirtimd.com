@@ -1,0 +1,33 @@
+---
+// garden rows: date · title · [tag]
+import Tag from './Tag.astro';
+import { iso, type Note } from '../lib/content';
+interface Props {
+  notes: Note[];
+  class?: string;
+}
+const { notes, class: className } = Astro.props;
+---
+
+<ul class:list={['rows', className]} role="list">
+  {notes.map((note) => (
+    <li>
+      <a class="row" href={`/garden/${note.id}`}>
+        <time class="row-date" datetime={iso(note.data.planted)}>{iso(note.data.planted)}</time>
+        <span class="row-title">{note.data.title}</span>
+        <Tag type={note.data.type} class="row-tag" />
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .row :global(.row-tag) { flex: 0 0 60px; }
+
+  /* phones: date and tag share the first line, the title takes the second */
+  @media (max-width: 480px) {
+    .row { gap: 0 16px; }
+    .row :global(.row-tag) { order: 2; flex: 0 0 auto; }
+    .row :global(.row-title) { order: 3; flex: 1 1 100%; }
+  }
+</style>

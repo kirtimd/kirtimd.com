@@ -1,0 +1,35 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import SmallCrumb from '../../components/SmallCrumb.astro';
+import NoteRows from '../../components/NoteRows.astro';
+import { getProjects, getProjectNotes, type Project } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props as { project: Project };
+const { Content } = await render(project);
+const notes = await getProjectNotes(project.id);
+const count = `${notes.length} ${notes.length === 1 ? 'note' : 'notes'}`;
+---
+
+<Base title={`${project.data.title} · kirtimd`} description={project.data.summary}>
+  <SmallCrumb parent="projects" />
+  <h1 class="page-title">{project.data.title}</h1>
+  <div class="description lede">
+    <Content />
+  </div>
+  <p class="project-meta meta">{count} · started {project.data.started}</p>
+  {notes.length > 0 && <NoteRows notes={notes} class="project-notes" />}
+</Base>
+
+<style>
+  .description { margin: 22px 0 0; }
+  .description :global(p) { margin: 0 0 14px; }
+  .description :global(p:last-child) { margin: 0; }
+  .project-meta { margin: 14px 0 0; }
+  :global(.rows.project-notes) { margin-top: 40px; }
+</style>

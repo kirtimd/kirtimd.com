@@ -1,0 +1,43 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import BigCrumb from '../components/BigCrumb.astro';
+import { getReadme } from '../lib/content';
+
+const readme = await getReadme();
+const { Content } = await render(readme);
+---
+
+<Base title="kirtimd/readme">
+  <BigCrumb here="readme" />
+  <h1 class="visually-hidden">readme</h1>
+  <div class="readme prose">
+    <Content />
+  </div>
+  <ul class="links meta" role="list">
+    {readme.data.links.map((link) => {
+      const external = /^https?:/.test(link.href);
+      return (
+        <li>
+          <a href={link.href} rel={external ? 'me noopener' : undefined}>
+            <span class="label">{link.label}</span>
+            <span class="text">{link.text}</span>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+</Base>
+
+<style>
+  .readme { margin-top: 40px; }
+  .links {
+    list-style: none;
+    margin: 44px 0 0;
+    padding: 6px 0 0;
+    border-top: 1px solid var(--rule);
+  }
+  .links a { display: flex; align-items: center; gap: 0 24px; min-height: var(--hit); }
+  .label { flex: 0 0 96px; color: var(--ink); }
+  .text { color: var(--ink-3); }
+</style>

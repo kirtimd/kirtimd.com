@@ -6,6 +6,10 @@ export default defineConfig({
   site: 'https://kirtimd.com',
   output: 'static',
   integrations: [sitemap()],
+  markdown: {
+    // code is plain ink on the soft background; highlighter themes would fight the palette
+    syntaxHighlight: false,
+  },
   // Space Mono, self-hosted at build time. tokens.css points at --font-space-mono.
   // Geist Mono and Fragment Mono stay out of the bundle until a redesign uses them.
   fonts: [

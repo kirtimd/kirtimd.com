@@ -27,6 +27,7 @@
   --em-style: italic;      /* Space Mono has italics */
   --em-weight: 400;
   --track-title: -0.01em;
+  --track-name: -0.015em;  /* the name and the big breadcrumb */
 
   /* --- kept for later: Geist Mono (elegant; variable 100–900; no italics) ---
   --font-titles: 'Geist Mono', ui-monospace, Menlo, monospace;
@@ -60,6 +61,11 @@
   --leading-text: 1.8;
   --leading-title: 1.15;
   --leading-list: 1.5;
+  --leading-name: 1.2;     /* the name and both breadcrumbs */
+  --leading-lede: 1.6;
+  --leading-heading: 1.35;
+  --leading-quote: 1.5;
+  --leading-meta: 1.6;
 
   /* ---------- colour: clay & umber (v1) ----------
      kept options (light): paper #F8F7F4 / ink #1B1B19 (the original), oat, sage,
@@ -70,7 +76,7 @@
   --ink-2: #5F4842;
   --ink-3: #7A615A;
   --rule:  #E8D8CE;
-  --accent: #566B33;       /* olive: links inside writing, and [exp] only */
+  --accent: #566B33;       /* olive: links inside writing, [exp], and the block-quote line only */
   --dead:  #9A4232;        /* rust: [dead] */
   --strong-color: var(--ink);
 
@@ -78,6 +84,7 @@
   --column: 640px;
   --gutter: 24px;
   --page-top: 112px;
+  --page-bottom: 160px;
   --hit: 44px;             /* minimum touch target */
 
   /* ---------- motion ---------- */

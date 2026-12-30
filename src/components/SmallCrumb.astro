@@ -1,0 +1,30 @@
+---
+// detail pages: a small breadcrumb at text size, kirtimd / garden. never deeper than one level.
+interface Props {
+  parent?: 'garden' | 'projects';
+}
+const { parent } = Astro.props;
+---
+
+<nav aria-label="breadcrumb" class="crumb">
+  <a href="/">kirtimd</a>
+  {parent && (
+    <>
+      <span class="slash" aria-hidden="true">/</span><a href={`/${parent}`}>{parent}</a>
+    </>
+  )}
+</nav>
+
+<style>
+  .crumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    font-family: var(--font-titles);
+    font-size: var(--size-text);
+    font-weight: var(--weight-name);
+    line-height: var(--leading-name);
+  }
+  a { display: inline-flex; align-items: center; min-height: var(--hit); color: var(--ink-2); }
+  .slash { margin: 0 2px; color: var(--ink-3); }
+</style>
