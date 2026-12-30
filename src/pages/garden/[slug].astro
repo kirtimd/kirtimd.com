@@ -17,15 +17,15 @@ const { title, planted, tended, type, project } = note.data;
 
 <Base title={`${title} · kirtimd`} type="article">
   <SmallCrumb parent="garden" />
-  <h1 class="page-title" id="note-title">{title}</h1>
+  <h1 class="page-title" id="note-title"><span class="title-text" style={`--vt: note-${note.id}`}>{title}</span></h1>
   <article aria-labelledby="note-title">
-    <p class="note-meta meta">
+    <p class="note-meta meta arrive-block">
       <span>planted <time datetime={iso(planted)}>{iso(planted)}</time></span>
       <span>tended <time datetime={iso(tended)}>{iso(tended)}</time></span>
       <Tag type={type} />
       <a href={`/projects/${project.id}`}>{project.id}</a>
     </p>
-    <div class="prose">
+    <div class="prose flow" style="--flow-offset: 1">
       <Content />
     </div>
   </article>

@@ -89,6 +89,7 @@
 
   /* ---------- motion ---------- */
   --ease: cubic-bezier(.2, .7, .2, 1);
+  --clear: 120ms;          /* a clicked title's hover underline clears */
   --leave: 160ms;          /* everything leaving fades out together */
   --arrive: 280ms;         /* arriving items fade in... */
   --arrive-move: 380ms;    /* ...and rise this long */
@@ -114,6 +115,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root { --leave: 0ms; --arrive: 0ms; --arrive-move: 0ms; --slide: 0ms; --flight: 0ms;
+  :root { --clear: 0ms; --leave: 0ms; --arrive: 0ms; --arrive-move: 0ms; --slide: 0ms; --flight: 0ms;
           --flight-delay: 0ms; --stagger-rows: 0ms; --stagger-blocks: 0ms; --stagger-paths: 0ms; --rise: 0px; }
 }

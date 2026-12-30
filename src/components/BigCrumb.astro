@@ -7,7 +7,7 @@ const { here } = Astro.props;
 ---
 
 <nav aria-label="breadcrumb" class="crumb">
-  <a href="/" class="name">kirtimd</a><span class="slash" aria-hidden="true">/</span><span aria-current="page" class="here">{here}</span>
+  <a href="/" class="name"><span class="vt-name">kirtimd</span></a><span class="here" aria-current="page"><span class={`vt-path-${here}`}><span class="slash" aria-hidden="true">/</span>{here}</span></span>
 </nav>
 
 <style>

@@ -5,6 +5,8 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://kirtimd.com',
   output: 'static',
+  // fetch a page when its link is hovered, so a transition doesn't wait on the network
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   integrations: [sitemap()],
   markdown: {
     // code is plain ink on the soft background; highlighter themes would fight the palette

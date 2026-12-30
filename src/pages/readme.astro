@@ -11,10 +11,10 @@ const { Content } = await render(readme);
 <Base title="kirtimd/readme">
   <BigCrumb here="readme" />
   <h1 class="visually-hidden">readme</h1>
-  <div class="readme prose">
+  <div class="readme prose flow">
     <Content />
   </div>
-  <ul class="links meta" role="list">
+  <ul class="links meta arrive-block" role="list" style="--i: 4">
     {readme.data.links.map((link) => {
       const external = /^https?:/.test(link.href);
       return (

@@ -1,0 +1,115 @@
+/*
+  motion: DESIGN.md § Motion. every duration, curve and distance comes from tokens.css.
+
+  src/scripts/motion.ts labels each client-side navigation on <html>:
+    data-nav="<from>-<to>"   home | list | detail | other, e.g. list-detail
+    data-flight              a row's title flies to its page
+    data-arrive              the page arrived by navigation, so its parts arrive in turn
+  a first load or a browser without view transitions gets none of these: the page just appears.
+*/
+
+@keyframes vt-fade-in { from { opacity: 0; } }
+@keyframes vt-fade-out { to { opacity: 0; } }
+@keyframes vt-rise { from { transform: translateY(var(--rise)); } }
+
+/* ---------- shared elements ---------- */
+
+/* names sit on tight spans around the text, not the 44px-tall links, so the text keeps
+   the same proportions in its box at every size and the morph doesn't ghost */
+
+/* the name: home ↔ big breadcrumb ↔ small breadcrumb */
+.vt-name { view-transition-name: crumb-name; }
+
+/* each path: home's /garden ↔ the big breadcrumb's /garden ↔ the small crumb's / garden */
+.vt-path-garden { view-transition-name: path-garden; }
+.vt-path-projects { view-transition-name: path-projects; }
+.vt-path-readme { view-transition-name: path-readme; }
+
+/* a title flies only from the row that was clicked, to its page's title */
+/* inline-flex, not inline-block: shrink-wraps the title like inline-block, but keeps its
+   first line as the baseline, so the date and tag stay level with a wrapped title's first line */
+.title-text { display: inline-flex; max-width: 100%; }
+.row.flying .title-text,
+html[data-flight] .page-title .title-text {
+  view-transition-name: var(--vt);
+  view-transition-class: title;
+}
+
+/* on click: the underline clears and the title turns bold, still at list size.
+   Space Mono's regular and bold are the same width, so nothing shifts. */
+.row-title { transition: text-decoration-color var(--clear) ease; }
+.row.flying .row-title {
+  font-weight: var(--weight-title);
+  text-decoration-color: transparent;
+}
+
+/* ---------- the transition itself ---------- */
+
+/* leaving is quick and together; the new page comes in once the old one is gone */
+::view-transition-old(root) { animation: vt-fade-out var(--leave) ease both; }
+::view-transition-new(root) { animation: vt-fade-in var(--arrive) ease var(--leave) both; }
+
+/* moving glides: a path sliding (home ↔ list) */
+::view-transition-group(*) {
+  animation-duration: var(--slide);
+  animation-timing-function: var(--ease);
+}
+/* a title flying, and the breadcrumb shrinking, after a beat */
+html[data-nav="list-detail"]::view-transition-group(*),
+html[data-nav="detail-detail"]::view-transition-group(*) {
+  animation-duration: var(--flight);
+  animation-delay: var(--flight-delay);
+}
+/* the small crumb growing back */
+html[data-nav="detail-list"]::view-transition-group(*),
+html[data-nav="detail-home"]::view-transition-group(*) {
+  animation-duration: var(--flight);
+}
+
+/* a flying title can wrap differently in its row and on its page, so the old and new
+   images swap in the first third of the flight rather than blending all the way */
+::view-transition-old(*.title) {
+  animation: vt-fade-out calc(var(--flight) / 3) ease var(--flight-delay) both;
+}
+::view-transition-new(*.title) {
+  animation: vt-fade-in calc(var(--flight) / 3) ease var(--flight-delay) both;
+}
+
+/* a shared element with no partner on the other page: it leaves with everything else… */
+::view-transition-old(*):only-child { animation: vt-fade-out var(--leave) ease both; }
+/* …or arrives after the old page has gone (the other paths on home come in one by one) */
+::view-transition-new(*):only-child { animation: vt-fade-in var(--arrive) ease var(--leave) both; }
+::view-transition-new(path-projects):only-child { animation-delay: calc(var(--leave) + var(--stagger-paths)); }
+::view-transition-new(path-readme):only-child { animation-delay: calc(var(--leave) + 2 * var(--stagger-paths)); }
+
+/* ---------- arriving is one after another ---------- */
+
+/* when arrivals start: after the old page leaves, after a path slides, or after a title lands */
+html { --arrive-base: var(--leave); }
+html[data-nav="home-list"] { --arrive-base: var(--slide); }
+html[data-nav="list-detail"],
+html[data-nav="detail-detail"] { --arrive-base: calc(var(--flight-delay) + var(--flight)); }
+
+.arrive-row { --stagger: var(--stagger-rows); }
+.arrive-block { --stagger: var(--stagger-blocks); }
+
+/* blocks of writing: each child in turn, only the first 8 staggered */
+.flow > * { --stagger: var(--stagger-blocks); }
+.flow > :nth-child(1) { --n: 0; }
+.flow > :nth-child(2) { --n: 1; }
+.flow > :nth-child(3) { --n: 2; }
+.flow > :nth-child(4) { --n: 3; }
+.flow > :nth-child(5) { --n: 4; }
+.flow > :nth-child(6) { --n: 5; }
+.flow > :nth-child(7) { --n: 6; }
+.flow > :nth-child(n + 8) { --n: 7; }
+.flow > * { --i: min(var(--n) + var(--flow-offset, 0), 7); }
+
+html[data-arrive] .arrive-row,
+html[data-arrive] .arrive-block,
+html[data-arrive] .flow > * {
+  animation:
+    vt-fade-in var(--arrive) ease both,
+    vt-rise var(--arrive-move) var(--ease) both;
+  animation-delay: calc(var(--arrive-base) + var(--arrive-offset, 0ms) + var(--i, 0) * var(--stagger));
+}

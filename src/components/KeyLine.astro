@@ -1,9 +1,13 @@
 ---
-// the key under the garden list
+// the key under the garden list; it arrives after the rows
 import Tag from './Tag.astro';
+interface Props {
+  rows: number;
+}
+const { rows } = Astro.props;
 ---
 
-<p class="key meta">
+<p class="key meta arrive-row" style={`--i: ${Math.min(rows, 10) + 1}`}>
   <Tag type="exp" /> experiment · <Tag type="note" /> note · <Tag type="log" /> running log · <Tag type="dead" /> didn’t work, kept anyway
 </p>
 

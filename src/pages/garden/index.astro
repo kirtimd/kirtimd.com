@@ -14,10 +14,10 @@ const notes = await getNotes();
   {notes.length > 0 ? (
     <>
       <NoteRows notes={notes} />
-      <KeyLine />
+      <KeyLine rows={notes.length} />
     </>
   ) : (
-    <p class="empty"><em>nothing planted yet. the first note is on its way.</em></p>
+    <p class="empty arrive-block"><em>nothing planted yet. the first note is on its way.</em></p>
   )}
 </Base>
 

@@ -7,10 +7,10 @@ const paths = ['garden', 'projects', 'readme'] as const;
 <Base title="kirtimd">
   <h1 class="visually-hidden">kirtimd, a digital garden</h1>
   <nav aria-label="sections" class="home">
-    <span class="name">kirtimd</span>
+    <span class="name"><span class="vt-name">kirtimd</span></span>
     {paths.map((path, i) => (
       <a href={`/${path}`} class="path" style={`grid-row: ${i + 1}`}>
-        <span class="slash" aria-hidden="true">/</span>{path}
+        <span class={`vt-path-${path}`}><span class="slash" aria-hidden="true">/</span>{path}</span>
       </a>
     ))}
   </nav>

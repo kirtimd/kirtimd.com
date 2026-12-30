@@ -8,10 +8,10 @@ const { projects } = Astro.props;
 ---
 
 <ul class="rows" role="list">
-  {projects.map((project) => (
-    <li>
+  {projects.map((project, i) => (
+    <li class="arrive-row" style={`--i: ${Math.min(i, 10)}`}>
       <a class="row" href={`/projects/${project.id}`}>
-        <span class="row-title project-name">{project.data.title}</span>
+        <span class="row-title project-name"><span class="title-text" style={`--vt: project-${project.id}`}>{project.data.title}</span></span>
         <span class="summary">{project.data.summary}</span>
       </a>
     </li>

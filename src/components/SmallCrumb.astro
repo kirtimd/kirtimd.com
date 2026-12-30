@@ -7,11 +7,9 @@ const { parent } = Astro.props;
 ---
 
 <nav aria-label="breadcrumb" class="crumb">
-  <a href="/">kirtimd</a>
+  <a href="/"><span class="vt-name">kirtimd</span></a>
   {parent && (
-    <>
-      <span class="slash" aria-hidden="true">/</span><a href={`/${parent}`}>{parent}</a>
-    </>
+    <a href={`/${parent}`}><span class={`vt-path-${parent}`}><span class="slash" aria-hidden="true">/</span>{parent}</span></a>
   )}
 </nav>
 

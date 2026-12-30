@@ -94,6 +94,10 @@ Each transition:
   project name, and the crumb fades `projects` out and `garden` in.
 - **Reduced motion:** every change is instant.
 
+In the code: `src/styles/motion.css` holds the choreography (view transitions plus
+staggered arrivals) and `src/scripts/motion.ts` labels each navigation so the CSS
+knows which one is running. Browsers without view transitions get plain page loads.
+
 ## Changing the design later
 
 1. Change it on the design canvas first.

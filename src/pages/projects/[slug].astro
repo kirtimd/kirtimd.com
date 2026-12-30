@@ -18,11 +18,11 @@ const count = `${notes.length} ${notes.length === 1 ? 'note' : 'notes'}`;
 
 <Base title={`${project.data.title} · kirtimd`} description={project.data.summary}>
   <SmallCrumb parent="projects" />
-  <h1 class="page-title">{project.data.title}</h1>
-  <div class="description lede">
+  <h1 class="page-title"><span class="title-text" style={`--vt: project-${project.id}`}>{project.data.title}</span></h1>
+  <div class="description lede arrive-block">
     <Content />
   </div>
-  <p class="project-meta meta">{count} · started {project.data.started}</p>
+  <p class="project-meta meta arrive-block" style="--i: 1">{count} · started {project.data.started}</p>
   {notes.length > 0 && <NoteRows notes={notes} class="project-notes" />}
 </Base>
 
@@ -31,5 +31,6 @@ const count = `${notes.length} ${notes.length === 1 ? 'note' : 'notes'}`;
   .description :global(p) { margin: 0 0 14px; }
   .description :global(p:last-child) { margin: 0; }
   .project-meta { margin: 14px 0 0; }
-  :global(.rows.project-notes) { margin-top: 40px; }
+  /* its notes arrive after the description and meta */
+  :global(.rows.project-notes) { margin-top: 40px; --arrive-offset: calc(2 * var(--stagger-blocks)); }
 </style>

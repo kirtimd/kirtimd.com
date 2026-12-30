@@ -1,7 +1,9 @@
 ---
 import { Font } from 'astro:assets';
+import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 import '../styles/prose.css';
+import '../styles/motion.css';
 
 interface Props {
   /** the full <title>: kirtimd, kirtimd/garden, hello, garden · kirtimd */
@@ -37,6 +39,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:url" content={canonical} />
 
     <Font cssVariable="--font-space-mono" preload={[{ weight: 400, style: 'normal' }]} />
+    <!-- page transitions; browsers without view transitions get ordinary page loads -->
+    <ClientRouter fallback="none" />
+    <script>
+      import '../scripts/motion';
+    </script>
   </head>
   <body>
     <main>
