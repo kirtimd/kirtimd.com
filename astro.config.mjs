@@ -5,6 +5,9 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://kirtimd.com',
   output: 'static',
+  // pages are folders (garden/index.html), and Amplify redirects /garden to /garden/,
+  // so every link carries the slash and no click pays for a redirect
+  trailingSlash: 'always',
   // fetch a page when its link is hovered, so a transition doesn't wait on the network
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   integrations: [sitemap()],

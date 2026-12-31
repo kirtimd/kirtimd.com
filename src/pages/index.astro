@@ -9,7 +9,7 @@ const paths = ['garden', 'projects', 'readme'] as const;
   <nav aria-label="sections" class="home">
     <span class="name"><span class="vt-name">kirtimd</span></span>
     {paths.map((path, i) => (
-      <a href={`/${path}`} class="path" style={`grid-row: ${i + 1}`}>
+      <a href={`/${path}/`} class="path" style={`grid-row: ${i + 1}`}>
         <span class={`vt-path-${path}`}><span class="slash" aria-hidden="true">/</span>{path}</span>
       </a>
     ))}

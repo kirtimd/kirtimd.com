@@ -23,7 +23,7 @@ const { title, planted, tended, type, project } = note.data;
       <span>planted <time datetime={iso(planted)}>{iso(planted)}</time></span>
       <span>tended <time datetime={iso(tended)}>{iso(tended)}</time></span>
       <Tag type={type} />
-      <a href={`/projects/${project.id}`}>{project.id}</a>
+      <a href={`/projects/${project.id}/`}>{project.id}</a>
     </p>
     <div class="prose flow" style="--flow-offset: 1">
       <Content />

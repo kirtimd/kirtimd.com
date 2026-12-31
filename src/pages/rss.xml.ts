@@ -12,7 +12,7 @@ export async function GET(context: APIContext) {
     items: notes.map((note) => ({
       title: note.data.title,
       pubDate: note.data.planted,
-      link: `/garden/${note.id}`,
+      link: `/garden/${note.id}/`,
       categories: [note.data.type, note.data.project.id],
     })),
     customData: '<language>en</language>',
