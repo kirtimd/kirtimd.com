@@ -3,7 +3,7 @@
 a digital garden. static [Astro](https://astro.build), plain CSS, Markdown content.
 
 ```sh
-nvm use          # node 26 (.nvmrc)
+nvm use          # node 24 (.nvmrc)
 npm install
 npm run dev      # http://localhost:4321
 npm run dev:fixtures   # the same, plus sample notes from src/fixtures/ (never built for real)

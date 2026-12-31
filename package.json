@@ -10,7 +10,7 @@
     "astro": "astro"
   },
   "engines": {
-    "node": ">=26"
+    "node": ">=24"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",

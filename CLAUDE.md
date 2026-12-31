@@ -13,5 +13,5 @@ documented.
   and carry over only what changed.
 - The copy is lowercase and in Kirti's voice. Don't rewrite it unasked.
 - The repo is public: no secrets, no drafts.
-- Node 26 (`.nvmrc`). `npm run build` runs `astro check` first, so type errors fail the build.
+- Node 24 (`.nvmrc`, which Amplify reads too). `npm run build` runs `astro check` first, so type errors fail the build.
 - Deploys: Amplify builds `main` to kirtimd.com and gives every pull request a preview link.
