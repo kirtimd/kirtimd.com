@@ -4,6 +4,8 @@ frontend:
   phases:
     preBuild:
       commands:
+        # node 26's linux build needs libatomic, which Amplify's Amazon Linux 2023 image lacks
+        - dnf install -y libatomic || yum install -y libatomic
         - nvm install 26 && nvm use 26
         - npm ci
     build:
