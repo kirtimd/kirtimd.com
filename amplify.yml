@@ -1,0 +1,19 @@
+# AWS Amplify build settings. Amplify reads this file in place of the console's.
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - nvm install 26 && nvm use 26
+        - npm ci
+    build:
+      commands:
+        - nvm use 26
+        - npm run build
+  artifacts:
+    baseDirectory: dist
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - node_modules/**/*
